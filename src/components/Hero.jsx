@@ -1,5 +1,6 @@
 import { profile } from "../data.js";
 import { Icon } from "./Icons.jsx";
+import ProfilePhoto from "./ProfilePhoto.jsx";
 
 const STEP = 55; // ms between letters in the entrance
 
@@ -35,27 +36,31 @@ export default function Hero() {
           {last && <Word text={last} start={first.length * STEP + 150} />}
         </h1>
 
-        <div className="mt-12 grid items-end gap-8 md:mt-16 md:grid-cols-12">
-          <div className="md:col-span-7 lg:col-span-6">
+        <div className="mt-12 grid items-center gap-10 md:mt-16 md:grid-cols-12">
+          <div className="md:col-span-7">
             <p className="font-display text-lg font-medium text-ink/70">{profile.role}</p>
             <p className="mt-3 text-xl leading-relaxed md:text-2xl">{profile.intro}</p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#work"
+                className="inline-flex items-center rounded-full bg-accent px-7 py-3.5 font-display font-medium text-onaccent transition-transform hover:-translate-y-0.5"
+              >
+                See my work
+              </a>
+              <a
+                href={profile.resume}
+                download
+                className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-7 py-3.5 font-display font-medium transition-colors hover:bg-ink hover:text-paper"
+              >
+                <Icon.Download className="h-5 w-5" />
+                Download résumé
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end lg:col-span-6">
-            <a
-              href="#work"
-              className="inline-flex items-center rounded-full bg-accent px-7 py-3.5 font-display font-medium text-onaccent transition-transform hover:-translate-y-0.5"
-            >
-              See my work
-            </a>
-            <a
-              href={profile.resume}
-              download
-              className="inline-flex items-center gap-2 rounded-full border border-ink/25 px-7 py-3.5 font-display font-medium transition-colors hover:bg-ink hover:text-paper"
-            >
-              <Icon.Download className="h-5 w-5" />
-              Download résumé
-            </a>
+          <div className="md:col-span-5 md:justify-self-end">
+            <ProfilePhoto className="mr-3 w-full max-w-xs md:max-w-sm" />
           </div>
         </div>
       </div>

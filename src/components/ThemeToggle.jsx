@@ -1,15 +1,27 @@
-import { Icon } from "./Icons.jsx";
+
+const themeNames = {
+  light: "Light",
+  dark: "Dark",
+  purple: "Purple",
+  ocean: "Ocean Blue",
+  forest: "Forest Green",
+  sunset: "Sunset Orange",
+  rose: "Rose Pink",
+};
 
 export default function ThemeToggle({ theme, onToggle }) {
-  const isDark = theme === "dark";
   return (
-    <button
-      type="button"
-      onClick={onToggle}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="grid h-10 w-10 place-items-center rounded-full border border-ink/20 transition-colors hover:bg-ink/10"
+    <select
+      value={theme}
+      onChange={(e) => onToggle(e.target.value)}
+      aria-label="Choose website colour theme"
+      className="h-10 max-w-[125px] rounded-full border border-ink/20 bg-paper px-3 text-sm text-ink outline-none transition-colors hover:border-accent"
     >
-      {isDark ? <Icon.Sun className="h-5 w-5" /> : <Icon.Moon className="h-5 w-5" />}
-    </button>
+      {Object.entries(themeNames).map(([value, label]) => (
+        <option key={value} value={value}>
+          {label}
+        </option>
+      ))}
+    </select>
   );
 }

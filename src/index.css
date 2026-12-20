@@ -1,76 +1,281 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Palette: cool paper, deep indigo ink, ultramarine accent, one yellow highlight.
-   Values are "R G B" so Tailwind can add opacity (bg-ink/10 etc). */
-:root {
-  --paper: 238 237 245;   /* #EEEDF5 */
-  --ink: 20 18 43;        /* #14122B */
-  --accent: 59 45 255;    /* #3B2DFF */
+/* ==========================================
+   1. LIGHT THEME
+========================================== */
+
+:root,
+html[data-theme="light"] {
+  --paper: 238 237 245;
+  --ink: 20 18 43;
+  --accent: 59 45 255;
   --onaccent: 255 255 255;
-  --sun: 255 216 77;      /* #FFD84D */
+  --sun: 255 216 77;
   --raised: 255 255 255;
 }
-.dark {
-  --paper: 17 15 36;      /* #110F24 */
+
+/* ==========================================
+   2. DARK THEME
+========================================== */
+
+html[data-theme="dark"] {
+  --paper: 17 15 36;
   --ink: 238 237 245;
-  --accent: 125 116 255;  /* #7D74FF */
+  --accent: 125 116 255;
   --onaccent: 17 15 36;
   --sun: 255 216 77;
   --raised: 29 26 58;
 }
 
+/* ==========================================
+   3. PURPLE THEME
+========================================== */
+
+html[data-theme="purple"] {
+  --paper: 245 243 255;
+  --ink: 37 22 77;
+  --accent: 109 40 217;
+  --onaccent: 255 255 255;
+  --sun: 221 214 254;
+  --raised: 255 255 255;
+}
+
+/* ==========================================
+   4. OCEAN BLUE THEME
+========================================== */
+
+html[data-theme="ocean"] {
+  --paper: 234 247 255;
+  --ink: 11 41 66;
+  --accent: 2 132 199;
+  --onaccent: 255 255 255;
+  --sun: 186 230 253;
+  --raised: 255 255 255;
+}
+
+/* ==========================================
+   5. FOREST GREEN THEME
+========================================== */
+
+html[data-theme="forest"] {
+  --paper: 236 253 245;
+  --ink: 18 55 42;
+  --accent: 5 150 105;
+  --onaccent: 255 255 255;
+  --sun: 167 243 208;
+  --raised: 255 255 255;
+}
+
+/* ==========================================
+   6. SUNSET ORANGE THEME
+========================================== */
+
+html[data-theme="sunset"] {
+  --paper: 255 247 237;
+  --ink: 67 20 7;
+  --accent: 234 88 12;
+  --onaccent: 255 255 255;
+  --sun: 253 186 116;
+  --raised: 255 255 255;
+}
+
+/* ==========================================
+   7. ROSE PINK THEME
+========================================== */
+
+html[data-theme="rose"] {
+  --paper: 255 241 242;
+  --ink: 76 5 25;
+  --accent: 225 29 72;
+  --onaccent: 255 255 255;
+  --sun: 251 207 232;
+  --raised: 255 255 255;
+}
+
+/* ==========================================
+   BASE STYLES
+========================================== */
+
 @layer base {
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     color-scheme: light;
   }
-  html.dark {
+
+  html[data-theme="dark"] {
     color-scheme: dark;
   }
+
   body {
     @apply bg-paper font-body text-ink antialiased;
+    transition:
+      background-color 0.35s ease,
+      color 0.35s ease;
   }
+
   ::selection {
     background: rgb(var(--sun));
-    color: #14122b;
+    color: rgb(var(--ink));
   }
+
   :focus-visible {
-    outline: 2px solid currentColor;
+    outline: 2px solid rgb(var(--accent));
     outline-offset: 3px;
   }
+
+  * {
+    scrollbar-color: rgb(var(--accent)) rgb(var(--paper));
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-/* Hero name: letters rise in once on load, then get heavier on hover. */
+/* ==========================================
+   HERO ANIMATION
+========================================== */
+
 @keyframes rise {
   from {
     transform: translateY(105%);
   }
+
   to {
     transform: translateY(0);
   }
 }
 
+/* ==========================================
+   COMPONENT STYLES
+========================================== */
+
 @layer components {
+
   .letter {
     display: inline-block;
     font-variation-settings: "wght" 500;
-    transition: font-variation-settings 0.4s ease;
-    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+    transition:
+      font-variation-settings 0.4s ease;
+
+    animation:
+      rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
+
   .letter:hover {
     font-variation-settings: "wght" 800;
   }
+
   @media (prefers-reduced-motion: reduce) {
     .letter {
       animation: none;
     }
+  }
+
+}
+
+/* ==========================================
+   THEME TRANSITIONS
+========================================== */
+
+html,
+body,
+header,
+section,
+footer,
+button,
+a {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Glassmorphism UI */
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent, #8b5cf6);
+}
+
+.glass-navbar {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+}
+
+.glass-button {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.glass-button:hover {
+  transform: translateY(-3px);
+}
+
+.glass-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.glass-glow::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background: var(--accent, #8b5cf6);
+  filter: blur(110px);
+  opacity: 0.16;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .glass-button {
+    transition: none;
+  }
+
+  .glass-card:hover,
+  .glass-button:hover {
+    transform: none;
   }
 }

@@ -1,29 +1,47 @@
+
 import { useCallback, useEffect, useState } from "react";
 
-const KEY = "theme";
+const KEY = "portfolio-theme";
+
+const themes = [
+  "light",
+  "dark",
+  "purple",
+  "ocean",
+  "forest",
+  "sunset",
+  "rose",
+];
 
 function getInitial() {
   try {
     const saved = localStorage.getItem(KEY);
-    if (saved === "dark" || saved === "light") return saved;
+    if (themes.includes(saved)) return saved;
   } catch {
-    /* storage can be blocked, ignore */
+    // Ignore storage errors
   }
-  return window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+  return "light";
 }
 
 export default function useTheme() {
   const [theme, setTheme] = useState(getInitial);
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.dataset.theme = theme;
+
     try {
       localStorage.setItem(KEY, theme);
     } catch {
-      /* ignore */
+      // Ignore storage errors
     }
   }, [theme]);
 
-  const toggle = useCallback(() => setTheme((t) => (t === "dark" ? "light" : "dark")), []);
-  return { theme, toggle };
+  const changeTheme = useCallback((newTheme) => {
+    if (themes.includes(newTheme)) {
+      setTheme(newTheme);
+    }
+  }, []);
+
+  return { theme, changeTheme, themes };
 }

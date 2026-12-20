@@ -10,7 +10,7 @@ import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 
 export default function App() {
-  const { theme, toggle } = useTheme();
+  const { theme, changeTheme } = useTheme();
 
   return (
     <>
@@ -20,7 +20,7 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Navbar theme={theme} onToggleTheme={toggle} />
+     <Navbar theme={theme} onToggleTheme={changeTheme} />
       <main>
         <Hero />
         <Marquee />
