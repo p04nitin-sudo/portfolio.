@@ -1,5 +1,4 @@
 /** @type {import('tailwindcss').Config} */
-// Colors read CSS variables (see src/index.css) so light/dark mode swaps the whole palette.
 const c = (name) => `rgb(var(--${name}) / <alpha-value>)`;
 
 export default {
@@ -16,11 +15,13 @@ export default {
         raised: c("raised"),
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', "ui-sans-serif", "system-ui", "sans-serif"],
-        body: ['"Source Serif 4"', "Georgia", "serif"],
+        display: ['"Inter"', "sans-serif"],
+        body: ['"Inter"', "sans-serif"],
       },
       keyframes: {
-        marquee: { to: { transform: "translateX(-50%)" } },
+        marquee: {
+          to: { transform: "translateX(-50%)" },
+        },
       },
       animation: {
         marquee: "marquee 40s linear infinite",
