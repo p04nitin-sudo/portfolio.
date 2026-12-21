@@ -1,7 +1,6 @@
 
 import { profile } from "../data.js";
 import { Icon } from "./Icons.jsx";
-import ProfilePhoto from "./ProfilePhoto.jsx";
 
 export default function Hero({ onPreviewResume }) {
   const [firstName, ...rest] = profile.name.split(" ");
@@ -127,46 +126,47 @@ export default function Hero({ onPreviewResume }) {
           </div>
         </div>
 
-        {/* RIGHT PROFILE IMAGE */}
+        {/* RIGHT PROGRAMMING IMAGES */}
         <div className="relative mx-auto w-full max-w-md lg:justify-self-end">
 
           <div className="absolute -inset-5 rounded-[2.5rem] bg-accent/10 blur-2xl" />
 
-          <div className="relative rounded-[2rem] border border-ink/10 bg-raised p-4 shadow-2xl">
+          <div className="relative grid grid-cols-2 gap-3">
 
-            <div className="overflow-hidden rounded-[1.5rem]">
-              <ProfilePhoto />
+            <div className="col-span-2 overflow-hidden rounded-[2rem] border border-ink/10 bg-raised p-2 shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
+                alt="Developer coding on laptop"
+                className="h-56 w-full rounded-[1.5rem] object-cover"
+              />
             </div>
 
-            <div className="mt-5 flex items-center justify-between gap-3 px-2 pb-2">
-              <div>
-                <p className="font-display text-lg font-bold">
-                  {profile.name}
-                </p>
-                <p className="mt-1 text-sm text-ink/55">
-                  Full-Stack Developer
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-accent/10 px-3 py-2 text-sm font-bold text-accent">
-                MERN
-              </div>
+            <div className="overflow-hidden rounded-2xl border border-ink/10 bg-raised p-2 shadow-lg">
+              <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=85"
+                alt="Computer hardware and circuit board"
+                className="h-36 w-full rounded-xl object-cover"
+              />
             </div>
+
+            <div className="overflow-hidden rounded-2xl border border-ink/10 bg-raised p-2 shadow-lg">
+              <img
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=85"
+                alt="Technology team working together"
+                className="h-36 w-full rounded-xl object-cover"
+              />
+            </div>
+
           </div>
 
-          {/* Floating tech card */}
-          <div className="absolute -bottom-7 -left-5 rounded-2xl border border-ink/10 bg-raised px-5 py-4 shadow-xl sm:-left-10">
+          {/* TECH CARD */}
+          <div className="relative mt-4 rounded-2xl border border-ink/10 bg-raised px-5 py-4 shadow-xl">
             <p className="text-xs font-medium text-ink/50">
               TECH STACK
             </p>
             <p className="mt-1 font-bold text-accent">
               React • Node • MongoDB
             </p>
-          </div>
-
-          {/* Decorative badge */}
-          <div className="absolute -right-4 -top-5 grid h-16 w-16 place-items-center rounded-2xl border border-ink/10 bg-raised font-mono text-xl font-bold text-accent shadow-lg">
-            {"</>"}
           </div>
 
         </div>
