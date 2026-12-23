@@ -1,6 +1,5 @@
 
 import { useState } from "react";
-import { profile, about } from "../data.js";
 
 const technologies = [
   "HTML",
@@ -42,280 +41,208 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-paper px-6 py-24 text-ink transition-colors duration-500 md:py-32"
+      className="relative overflow-hidden px-6 py-24 md:py-32"
     >
-      {/* Background glow */}
-      <div className="pointer-events-none absolute -right-40 top-10 h-96 w-96 rounded-full bg-accent/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-accent/10 blur-[120px]" />
-
-      <div className="relative mx-auto max-w-7xl">
-
-        {/* Section heading */}
+      <div className="mx-auto max-w-[1400px]">
         <div className="mb-16">
-          <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-accent">
+          <p className="mb-5 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.25em] text-accent">
             <span className="h-px w-10 bg-accent" />
-            About Me
+            Get to know me
           </p>
 
-          <h2 className="max-w-3xl font-display text-4xl font-medium leading-tight tracking-tight md:text-6xl">
-            A little introduction
-            <span className="text-accent"> about myself.</span>
+          <h2 className="max-w-4xl font-display text-5xl font-medium leading-[1.05] tracking-tight md:text-7xl">
+            More than just code.
+            <span className="text-accent">
+              {" "}A developer in progress.
+            </span>
           </h2>
         </div>
 
-        {/* Main profile layout */}
-        <div className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
-
-          {/* Profile Image */}
-          <div className="relative mx-auto w-full max-w-md">
-
-            <div className="absolute -inset-3 rounded-[32px] border border-accent/30 rotate-3 transition-transform duration-500 hover:rotate-0" />
-
-            <div className="relative overflow-hidden rounded-[28px] border border-ink/10 bg-raised shadow-2xl shadow-ink/10">
-
-              <img
-                src={profile.photo}
-                alt={profile.photoAlt}
-                className="aspect-[4/5] w-full object-cover object-top transition-transform duration-700 hover:scale-105"
-              />
-
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-7 pt-24">
-                <p className="text-2xl font-semibold text-white">
-                  {profile.name}
-                </p>
-
-                <p className="mt-2 text-sm text-white/75">
-                  {profile.role}
-                </p>
-              </div>
-            </div>
-
-            {/* Availability */}
-            <div className="absolute -bottom-5 -right-3 flex items-center gap-3 rounded-2xl border border-ink/10 bg-raised px-5 py-4 shadow-xl shadow-ink/10 md:-right-8">
-              <span className="relative flex h-3 w-3">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-50" />
-                <span className="relative inline-flex h-3 w-3 rounded-full bg-green-500" />
-              </span>
-
-              <span className="text-sm font-medium text-ink">
-                {profile.status}
-              </span>
-            </div>
-          </div>
-
+        <div className="grid gap-14 md:grid-cols-12">
           {/* Introduction */}
-          <div className="pt-5 md:pt-0">
+          <div className="md:col-span-5">
+            <div className="rounded-3xl border border-ink/10 bg-ink/[0.03] p-7 md:p-9">
 
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-accent">
-              Hello, I'm
-            </p>
-
-            <h3 className="font-display text-4xl font-semibold tracking-tight md:text-5xl">
-              Nitin Pandey
-            </h3>
-
-            <p className="mt-4 text-xl font-medium text-accent">
-              Full-Stack Developer
-            </p>
-
-            <div className="my-8 h-px w-20 bg-accent/50" />
-
-            <p className="text-lg leading-8 text-ink/75">
-              {profile.intro}
-            </p>
-
-            {about.paragraphs.map((paragraph, index) => (
-              <p
-                key={index}
-                className="mt-5 leading-8 text-ink/65"
-              >
-                {paragraph}
-              </p>
-            ))}
-
-            {/* Personal details */}
-            <div className="mt-9 grid gap-5 sm:grid-cols-2">
-
-              <div>
-                <p className="mb-1 text-xs uppercase tracking-wider text-ink/45">
-                  Location
-                </p>
-
-                <p className="font-medium">
-                  {profile.location}
-                </p>
+              {/* Full Profile Image */}
+              <div className="mb-8 overflow-hidden rounded-2xl border border-ink/10 bg-ink/5 shadow-lg">
+                <img
+                  src="/about-profile.webp"
+                  alt="Nitin Pandey"
+                  className="block h-auto w-full object-contain object-center"
+                />
               </div>
 
-              <div>
-                <p className="mb-1 text-xs uppercase tracking-wider text-ink/45">
-                  Education
-                </p>
-
-                <p className="font-medium">
-                  Bachelor of Computer Applications
-                </p>
-              </div>
-
-              <div>
-                <p className="mb-1 text-xs uppercase tracking-wider text-ink/45">
-                  Focus
-                </p>
-
-                <p className="font-medium">
-                  MERN Stack Development
-                </p>
-              </div>
-
-              <div>
-                <p className="mb-1 text-xs uppercase tracking-wider text-ink/45">
-                  Email
-                </p>
-
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="break-all font-medium transition-colors hover:text-accent"
-                >
-                  {profile.email}
-                </a>
-              </div>
-
-            </div>
-
-            {/* Social links */}
-            <div className="mt-9 flex flex-wrap gap-3">
-
-              <a
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-onaccent transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-accent/20"
-              >
-                GitHub ↗
-              </a>
-
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:text-accent"
-              >
-                LinkedIn ↗
-              </a>
-
-              <a
-                href={profile.resume}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:text-accent"
-              >
-                Resume ↓
-              </a>
-
-            </div>
-          </div>
-        </div>
-
-        {/* Technologies */}
-        <div className="mt-32 border-t border-ink/10 pt-14">
-
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-                My Toolkit
-              </p>
-
-              <h3 className="font-display text-3xl font-semibold md:text-4xl">
-                Technologies I Work With
-              </h3>
-            </div>
-
-            <p className="text-sm text-ink/50">
-              Tools & Technologies
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            {technologies.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-ink/15 bg-raised/50 px-5 py-3 text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-accent hover:text-onaccent"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Highlights */}
-        <div className="mt-24">
-
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-            What I Do
-          </p>
-
-          <h3 className="mb-10 font-display text-3xl font-semibold md:text-4xl">
-            What I Bring to the Table
-          </h3>
-
-          <div className="grid gap-5 md:grid-cols-3">
-
-            {highlights.map((item, index) => (
-              <div
-                key={item.number}
-                onMouseEnter={() => setActiveCard(index)}
-                onMouseLeave={() => setActiveCard(null)}
-                className={`group rounded-3xl border p-7 transition-all duration-300 ${
-                  activeCard === index
-                    ? "border-accent bg-accent/[0.07] -translate-y-2 shadow-xl shadow-accent/10"
-                    : "border-ink/10 bg-raised/40 hover:border-accent/40"
-                }`}
-              >
-                <div className="mb-8 flex items-center justify-between">
-                  <span className="font-display text-sm font-semibold text-accent">
-                    {item.number}
-                  </span>
-
-                  <span className="text-xl text-accent transition-transform duration-300 group-hover:rotate-45">
-                    ↗
+              <div className="mb-8 flex items-center justify-between">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl bg-accent text-onaccent">
+                  <span className="font-display text-xl font-bold">
+                    NP
                   </span>
                 </div>
 
-                <h4 className="mb-4 font-display text-xl font-semibold">
-                  {item.title}
-                </h4>
+                <span className="rounded-full border border-accent/30 px-4 py-2 text-xs font-medium text-accent">
+                  MERN Stack Developer
+                </span>
+              </div>
 
-                <p className="text-sm leading-7 text-ink/60">
-                  {item.description}
+              <h3 className="mb-4 font-display text-3xl font-semibold">
+                Hello, I'm Nitin Pandey.
+              </h3>
+
+              <p className="mb-6 leading-8 text-ink/70">
+                I'm a Full-Stack Web Developer and BCA student
+                passionate about creating modern and meaningful
+                digital experiences.
+              </p>
+
+              <p className="leading-8 text-ink/70">
+                I enjoy transforming ideas into functional web
+                applications, working across frontend and backend
+                technologies, and continuously improving my
+                development skills through practical projects.
+              </p>
+
+              <div className="mt-9 border-t border-ink/10 pt-6">
+                <p className="mb-3 text-sm text-ink/50">
+                  Currently focused on
+                </p>
+
+                <p className="font-display text-lg font-medium">
+                  Full-Stack Development & Real-World Projects
                 </p>
               </div>
-            ))}
+            </div>
 
+            {/* Education */}
+            <div className="mt-5 flex items-center gap-5 rounded-3xl border border-ink/10 p-6">
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+                <span className="text-xl font-bold">BCA</span>
+              </div>
+
+              <div>
+                <p className="text-sm text-ink/50">Education</p>
+
+                <h4 className="font-display text-lg font-semibold">
+                  Bachelor of Computer Applications
+                </h4>
+
+                <p className="text-sm text-ink/60">
+                  Expected Graduation: 2027
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Content */}
+          <div className="md:col-span-7">
+            <div className="mb-12">
+              <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-ink/50">
+                My Development Journey
+              </p>
+
+              <p className="text-xl leading-[1.8] text-ink/80 md:text-2xl">
+                I believe great development is not just about
+                writing code. It's about understanding problems,
+                finding better solutions and creating experiences
+                that people enjoy using.
+              </p>
+
+              <p className="mt-6 text-lg leading-[1.8] text-ink/65">
+                My primary focus is the MERN stack. From designing
+                responsive interfaces with React to building
+                backend APIs with Node.js and managing data with
+                MongoDB, I enjoy exploring every part of web
+                development.
+              </p>
+            </div>
+
+            {/* Technologies */}
+            <div className="mb-14">
+              <div className="mb-6 flex items-center justify-between">
+                <h3 className="font-display text-2xl font-semibold">
+                  Technologies I Work With
+                </h3>
+
+                <span className="text-sm text-ink/40">
+                  My toolkit
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                {technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-ink/15 px-5 py-3 text-sm font-medium transition-all duration-300 hover:-translate-y-1 hover:border-accent hover:bg-accent hover:text-onaccent"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Highlights */}
+            <div>
+              <h3 className="mb-6 font-display text-2xl font-semibold">
+                What I Bring to the Table
+              </h3>
+
+              <div className="space-y-3">
+                {highlights.map((item, index) => (
+                  <div
+                    key={item.number}
+                    onMouseEnter={() => setActiveCard(index)}
+                    onMouseLeave={() => setActiveCard(null)}
+                    className={`rounded-2xl border p-6 transition-all duration-300 ${
+                      activeCard === index
+                        ? "translate-x-1 border-accent bg-accent/[0.06]"
+                        : "border-ink/10"
+                    }`}
+                  >
+                    <div className="flex items-start gap-5">
+                      <span className="font-display text-sm text-accent">
+                        {item.number}
+                      </span>
+
+                      <div className="flex-1">
+                        <h4 className="mb-2 font-display text-xl font-semibold">
+                          {item.title}
+                        </h4>
+
+                        <p className="text-sm leading-7 text-ink/60">
+                          {item.description}
+                        </p>
+                      </div>
+
+                      <span
+                        className={`shrink-0 text-xl text-accent transition-transform duration-300 ${
+                          activeCard === index ? "rotate-45" : ""
+                        }`}
+                      >
+                        ↗
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-24 flex flex-col justify-between gap-6 border-t border-ink/15 pt-10 md:flex-row md:items-center">
-
-          <div>
-            <p className="mb-2 text-sm text-ink/50">
-              Have a project in mind?
+        <div className="mt-20 border-t border-ink/15 pt-8">
+          <div className="flex flex-col justify-between gap-5 md:flex-row md:items-center">
+            <p className="max-w-2xl font-display text-2xl font-medium md:text-3xl">
+              Learning. Building. Improving. One project at a time.
             </p>
 
-            <h3 className="font-display text-2xl font-semibold md:text-3xl">
-              Let's create something great together.
-            </h3>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 self-start rounded-full bg-accent px-6 py-3 font-medium text-onaccent transition-transform hover:-translate-y-1 md:self-auto"
+            >
+              Let's Connect
+              <span className="text-lg">↗</span>
+            </a>
           </div>
-
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-3 self-start rounded-full bg-accent px-7 py-4 text-sm font-semibold text-onaccent transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-accent/20 md:self-auto"
-          >
-            Let's Connect
-            <span className="text-lg">↗</span>
-          </a>
-
         </div>
-
       </div>
     </section>
   );
