@@ -1,4 +1,8 @@
 
+// ============================================================
+// PORTFOLIO DATA
+// ============================================================
+
 export const profile = {
   name: "Nitin Pandey",
   role: "Full-stack developer",
@@ -6,14 +10,17 @@ export const profile = {
   email: "p04nitin@gmail.com",
   resume: "/Nitin_Pandey_Resume.pdf",
   github: "https://github.com/p04nitin-sudo",
-  linkedin:
-    "https://www.linkedin.com/in/nitin-pandey-82ab79398?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+  linkedin: "https://www.linkedin.com/in/nitin-pandey-82ab79398?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   photo: "/profile.jpg",
   photoAlt: "Nitin Pandey profile photo",
   status: "Open to full-time roles",
   intro:
     "I’m a full-stack developer in Lucknow. I build web apps end to end, from the MongoDB schema to the last pixel of the button, and I care that they feel fast.",
 };
+
+// ============================================================
+// NAVIGATION LINKS
+// ============================================================
 
 export const navLinks = [
   { id: "about", label: "About" },
@@ -22,6 +29,10 @@ export const navLinks = [
   { id: "experience", label: "Experience" },
   { id: "contact", label: "Contact" },
 ];
+
+// ============================================================
+// MARQUEE ITEMS
+// ============================================================
 
 export const marqueeItems = [
   "React",
@@ -35,12 +46,17 @@ export const marqueeItems = [
   "Git",
 ];
 
+// ============================================================
+// ABOUT SECTION
+// ============================================================
+
 export const about = {
   heading:
     "Good software feels obvious. Getting it there takes a lot of small decisions.",
 
   paragraphs: [
     "I’m a full-stack developer who likes owning a feature from start to finish: the data model, the API, the interface and the deploy. Most of my work is in React, Node.js and MongoDB.",
+
     "I started by building small tools to fix my own annoyances, and the habit stuck. These days I spend my time on real-time features, clean component design, and making pages load quickly on ordinary phones.",
   ],
 
@@ -59,35 +75,65 @@ export const about = {
   ],
 };
 
+// ============================================================
+// PROJECTS
+// ============================================================
+
 export const projects = [
   {
-    name: "Fitkit",
-    year: "2026",
-    stack: ["React", "Node.js", "Express", "MongoDB"],
-    description:
-      "A fitness platform designed to help users explore workouts, manage fitness activities and track their fitness goals.",
-    live: "#",
-    repo: "https://github.com/p04nitin-sudo",
-  },
-  {
-    name: "Currency Converter",
-    year: "2026",
-    stack: ["HTML", "CSS", "JavaScript", "API"],
-    description:
-      "A currency converter application that allows users to convert different currencies using exchange rate data.",
-    live: "#",
-    repo: "https://github.com/p04nitin-sudo",
-  },
-  {
-    name: "ChatApp",
+    name: "Realtime Chat",
     year: "2026",
     stack: ["React", "Node.js", "Socket.io", "MongoDB"],
     description:
-      "A real-time chat application where users can communicate through instant messages.",
+      "A multi-room chat app with live online users, typing indicators and message history saved in MongoDB Atlas, so conversations survive a server restart.",
     live: "#",
-    repo: "https://github.com/p04nitin-sudo",
+    repo: "https://github.com/your-username/realtime-chat-app",
+  },
+
+  {
+    name: "Kart",
+    year: "2026",
+    stack: ["React", "Express", "MongoDB", "Stripe"],
+    description:
+      "An online store with product search, a persistent cart, secure checkout and an admin dashboard for managing orders and stock.",
+    live: "#",
+    repo: "https://github.com/your-username/kart",
+  },
+
+  {
+    name: "Taskboard",
+    year: "2025",
+    stack: ["React", "dnd-kit", "Tailwind CSS"],
+    description:
+      "A Kanban board with drag-and-drop cards, editable columns and filters. Everything is saved in the browser, so it works offline.",
+    live: "#",
+    repo: "https://github.com/your-username/taskboard",
+  },
+
+  {
+    name: "Skyline",
+    year: "2025",
+    stack: ["React", "Open-Meteo API", "Recharts"],
+    description:
+      "A weather dashboard with city search, a five-day forecast and hourly temperature charts that adapt to any screen size.",
+    live: "#",
+    repo: "https://github.com/your-username/skyline",
+  },
+
+  {
+    name: "ResumeLens",
+    year: "2025",
+    stack: ["React", "Node.js", "OpenAI API"],
+    description:
+      "Upload a resume and a job description to get a match score and concrete suggestions for what to add or reword.",
+    live: "#",
+    repo: "https://github.com/your-username/resumelens",
   },
 ];
+
+// ============================================================
+// SKILLS
+// ============================================================
 
 export const skills = [
   {
@@ -100,6 +146,7 @@ export const skills = [
       "Vite",
     ],
   },
+
   {
     group: "Backend",
     items: [
@@ -110,6 +157,7 @@ export const skills = [
       "JWT authentication",
     ],
   },
+
   {
     group: "Data and tools",
     items: [
@@ -122,6 +170,10 @@ export const skills = [
   },
 ];
 
+// ============================================================
+// EXPERIENCE AND EDUCATION
+// ============================================================
+
 export const experience = [
   {
     period: "Jun 2025 to Aug 2025",
@@ -133,10 +185,11 @@ export const experience = [
       "Fixed 20+ bugs and improved the load time of the main dashboard.",
     ],
   },
+
   {
-    period: "2022 to 2026",
-    role: "B.Tech in Computer Science",
-    org: "Your University Name",
+    period: "2024 to 2027",
+    role: "BCA (Bachelor of Computer Applications)",
+    org: "University of Lucknow",
     points: [
       "Coursework in data structures, databases, operating systems and web technologies.",
       "Led the college tech club’s web team and ran two beginner workshops on React.",
